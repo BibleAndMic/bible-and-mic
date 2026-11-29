@@ -53,6 +53,13 @@
     .mini-player{bottom:calc(58px + max(14px,env(safe-area-inset-bottom)))!important}
     @media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
     @media(min-width:660px){.install-card{margin-left:32px;margin-right:32px}}
+      .bm-tiktok-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 12px;scrollbar-width:thin;scrollbar-color:#574b32 transparent;overscroll-behavior-inline:contain}
+    .bm-tiktok-card{flex:0 0 clamp(200px,68vw,280px);min-width:0;scroll-snap-align:start;border:1px solid #383025;border-radius:10px;overflow:hidden;background:#11100e}
+    .bm-tiktok-frame{aspect-ratio:9/16;position:relative;background:#080808}
+    .bm-tiktok-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+    .bm-tiktok-card>a,.bm-tiktok-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;color:#c3ae79;font-size:10px;letter-spacing:.08em;text-decoration:none}
+    .bm-tiktok-footer{padding:8px 0;flex-wrap:wrap}
+    .bm-tiktok-footer a{color:#e7d28f;text-decoration:none}
   </style>
 </head>
 <body>
@@ -105,20 +112,15 @@
         </div>
       </section>
 
-      <section id="daily" class="daily-walk" aria-label="Daily Walk">
+      <section id="daily" class="daily-walk" aria-label="Daily Walk videos">
         <div class="daily-head"><div><span class="kicker">DAILY WALK</span><h2>Nothing fancy.<br>Just the walk.</h2></div><p>Life, faith, music, and the little things God uses along the way.</p></div>
-        <div class="daily-strip" id="dailyStrip" aria-label="Swipe through recent moments">
-          <button class="daily-story" data-story="0"><span class="daily-ring"><img src="in-the-word.jpg" alt="Bible study moment"></span><small>In the Word</small></button>
-          <button class="daily-story" data-story="1"><span class="daily-ring"><img src="fresh-air.jpg" alt="Quiet outdoor moment"></span><small>Fresh Air</small></button>
-          <button class="daily-story" data-story="2"><span class="daily-ring"><img src="only-by-grace.jpg" alt="Only by Grace"></span><small>Only by Grace</small></button>
-          <button class="daily-story" data-story="3"><span class="daily-ring"><img src="redeemed.jpg" alt="Bible and music moment"></span><small>Still Growing</small></button>
-          <button class="daily-story" data-story="4"><span class="daily-ring video-thumb"><video src="life-lately.mp4" poster="life-lately-poster.jpg" muted playsinline preload="metadata"></video><i>▶</i></span><small>Life Lately</small></button>
-          <button class="daily-story" data-story="5"><span class="daily-ring"><img src="little-reminders.jpg" alt="Small reminder of faith"></span><small>Little Things</small></button>
-          <button class="daily-story" data-story="6"><span class="daily-ring"><img src="quiet-companion.jpg" alt="Cat resting on Bible"></span><small>Quiet Moments</small></button>
-          <button class="daily-story" data-story="7"><span class="daily-ring"><img src="new-growth.jpg" alt="Small plants growing"></span><small>New Growth</small></button>
-          <button class="daily-story" data-story="8"><span class="daily-ring"><img src="small-beauty.jpg" alt="Yellow flower"></span><small>Small Beauty</small></button>
+        <div class="bm-tiktok-strip" aria-label="Swipe through Bible and Mic videos" tabindex="0">
+          <article class="bm-tiktok-card"><div class="bm-tiktok-frame"><iframe title="Bible &amp; Mic TikTok video 1" src="https://www.tiktok.com/player/v1/7712913553304325407?autoplay=0&amp;loop=0&amp;controls=1&amp;description=0&amp;music_info=0&amp;rel=0" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.tiktok.com/@str8f8thoverfear/video/7712913553304325407" target="_blank" rel="noopener noreferrer" aria-label="Open video 1 on TikTok">VIDEO 01 <span>↗</span></a></article>
+          <article class="bm-tiktok-card"><div class="bm-tiktok-frame"><iframe title="Bible &amp; Mic TikTok video 2" src="https://www.tiktok.com/player/v1/7712492193616776461?autoplay=0&amp;loop=0&amp;controls=1&amp;description=0&amp;music_info=0&amp;rel=0" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.tiktok.com/@str8f8thoverfear/video/7712492193616776461" target="_blank" rel="noopener noreferrer" aria-label="Open video 2 on TikTok">VIDEO 02 <span>↗</span></a></article>
+          <article class="bm-tiktok-card"><div class="bm-tiktok-frame"><iframe title="Bible &amp; Mic TikTok video 3" src="https://www.tiktok.com/player/v1/7710986926387416350?autoplay=0&amp;loop=0&amp;controls=1&amp;description=0&amp;music_info=0&amp;rel=0" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.tiktok.com/@str8f8thoverfear/video/7710986926387416350" target="_blank" rel="noopener noreferrer" aria-label="Open video 3 on TikTok">VIDEO 03 <span>↗</span></a></article>
+          <article class="bm-tiktok-card"><div class="bm-tiktok-frame"><iframe title="Bible &amp; Mic TikTok video 4" src="https://www.tiktok.com/player/v1/7710774765635570957?autoplay=0&amp;loop=0&amp;controls=1&amp;description=0&amp;music_info=0&amp;rel=0" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.tiktok.com/@str8f8thoverfear/video/7710774765635570957" target="_blank" rel="noopener noreferrer" aria-label="Open video 4 on TikTok">VIDEO 04 <span>↗</span></a></article>
         </div>
-        <div class="daily-note">A few real moments. One day at a time.</div>
+        <div class="bm-tiktok-footer"><span>SWIPE TO EXPLORE →</span><a href="https://www.tiktok.com/@str8f8thoverfear" target="_blank" rel="noopener noreferrer">FOLLOW ON TIKTOK ↗</a></div>
       </section>
 
       <section id="music" class="section page-section">
