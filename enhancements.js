@@ -285,7 +285,7 @@
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     });
     audio?.addEventListener('ended', () => {
-      if (currentTrackIndex >= 0 && currentTrackIndex < tracks.length - 1) playIndex(currentTrackIndex + 1);
+      if (audio.bmNext) audio.bmNext(); else if (currentTrackIndex >= 0 && currentTrackIndex < tracks.length - 1) playIndex(currentTrackIndex + 1);
     });
 
     if ('mediaSession' in navigator) {
@@ -301,6 +301,87 @@
       Object.entries(handlers).forEach(([action, handler]) => {
         try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
       });
+    }
+
+
+    // Unified listening room: uses the existing global audio element.
+    if (grid && audio) {
+      const player = document.createElement('div');
+      player.className = 'bm-unified-player';
+      const paths = {play:'M8 5l12 7-12 7z',pause:'M9 5v14M15 5v14',prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',shuffle:'M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4',repeat:'m17 2 4 4-4 4M3 12V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-2v3a3 3 0 0 1-3 3H3'};
+      const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+      player.innerHTML = '<div class="bm-player-kicker">BIBLE &amp; MIC · LISTEN</div><div class="bm-player-art"><strong></strong><div class="bm-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><h3 class="bm-player-title"></h3><p class="bm-player-credit"></p><input class="bm-player-range" type="range" min="0" max="1000" value="0" aria-label="Seek through song"><div class="bm-player-times"><time>0:00</time><time>0:00</time></div><div class="bm-player-controls">'+['shuffle','prev','play','next','repeat'].map(n=>'<button type="button" data-bm-control="'+n+'" aria-label="'+n+'">'+icon(n)+'</button>').join('')+'</div><button type="button" class="bm-player-share">SHARE THIS SONG ↗</button><p class="bm-player-status" role="status"></p>';
+      grid.before(player);
+      grid.classList.add('bm-player-queue');
+      const kicker = player.previousElementSibling;
+      if(kicker && kicker.textContent.trim()==='MORE MUSIC') { kicker.textContent=''; kicker.style.display='none'; }
+      const collection = document.createElement('div'); collection.className='bm-player-collection'; collection.textContent='THE COLLECTION'; grid.before(collection);
+      const videoCard = grid.querySelector('.track-card:not([data-src])');
+      if(videoCard){videoCard.querySelector('.release-tag').textContent='MUSIC VIDEO';videoCard.dataset.trackId='ancient-of-days';videoCard.querySelector('button').setAttribute('aria-label','Watch Ancient of Days music video');}
+      let chosen = 0, shuffle = false, repeat = false, context, analyser, spectrum, frame = 0, levels = [0,0,0,0,0];
+      const bars = [...player.querySelectorAll('.bm-spectrum i')];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const status = player.querySelector('.bm-player-status');
+      const seek = player.querySelector('.bm-player-range');
+      const times = player.querySelectorAll('.bm-player-times time');
+      const button = name => player.querySelector('[data-bm-control="'+name+'"]');
+      const actual = () => tracks.findIndex(t=>t.audio===audio.dataset.src);
+      const sync = () => {
+        const i = actual(); if(i>=0) chosen=i;
+        const track=tracks[chosen], playing=i>=0 && !audio.paused && !audio.ended;
+        player.querySelector('.bm-player-art strong').textContent=track.monogram;
+        player.querySelector('.bm-player-title').textContent=track.title;
+        player.querySelector('.bm-player-credit').textContent='Prod. by '+track.producer;
+        button('play').innerHTML=icon(playing?'pause':'play');button('play').setAttribute('aria-label',playing?'Pause':'Play');
+        grid.querySelectorAll('.track-card').forEach(card=>{
+          const selected=card.dataset.src===track.audio;
+          card.classList.toggle('bm-selected',selected);
+          const b=card.querySelector('.square-play');if(b){b.innerHTML=icon(selected&&playing?'pause':'play');b.setAttribute('aria-label',(selected&&playing?'Pause ':card.dataset.src?'Play ':'Watch ')+(card.dataset.title||'Ancient of Days'));}
+        });
+        seek.value=i>=0&&audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;
+        times[0].textContent=i>=0?format(audio.currentTime):'0:00';times[1].textContent=i>=0?format(audio.duration):'0:00';
+      };
+      function animate(){
+        frame=0;
+        if(audio.paused||audio.ended||reduced.matches||!analyser){bars.forEach(b=>b.style.transform='scaleY(.22)');return;}
+        analyser.getByteFrequencyData(spectrum);
+        const hz=context.sampleRate/analyser.fftSize;
+        const bands=[[45,120],[120,300],[300,900],[900,2800],[2800,8500]];
+        bands.forEach(([lo,hi],i)=>{let sum=0,n=0;for(let k=Math.max(1,Math.floor(lo/hz));k<Math.min(spectrum.length,Math.ceil(hi/hz));k++){sum+=spectrum[k];n++;}const target=Math.min(1,Math.pow((sum/Math.max(n,1))/255,1.5)*1.5);levels[i]+=(target-levels[i])*(target>levels[i] ? .58 : .20);bars[i].style.transform='scaleY('+(.12+.88*levels[i])+')';});
+        frame=requestAnimationFrame(animate);
+      }
+      const beginSpectrum=()=>{
+        if(reduced.matches)return;
+        try{
+          if(!context){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;context=new AC();analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.65;analyser.minDecibels=-85;analyser.maxDecibels=-15;spectrum=new Uint8Array(analyser.frequencyBinCount);const source=context.createMediaElementSource(audio);source.connect(analyser);analyser.connect(context.destination);}
+          context.resume().catch(()=>{});if(!frame)frame=requestAnimationFrame(animate);
+        }catch(e){status.textContent='Audio visualizer unavailable on this browser.';}
+      };
+      const stopSpectrum=()=>{if(frame)cancelAnimationFrame(frame);frame=0;levels.fill(0);bars.forEach(b=>b.style.transform='scaleY(.22)');};
+      const nextIndex=(direction)=>shuffle&&tracks.length>1?(chosen+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length:(chosen+direction+tracks.length)%tracks.length;
+      const choose=(index)=>{chosen=index;beginSpectrum();playIndex(index);sync();};
+      player.addEventListener('click',e=>{
+        const action=e.target.closest('[data-bm-control]')?.dataset.bmControl;
+        if(action==='play'){beginSpectrum();if(actual()===chosen&&!audio.paused)audio.pause();else if(actual()===chosen)audio.play().catch(()=>{status.textContent='Tap play again to listen.';});else choose(chosen);}
+        if(action==='next'||action==='prev')choose(nextIndex(action==='next'?1:-1));
+        if(action==='shuffle'){shuffle=!shuffle;button(action).setAttribute('aria-pressed',String(shuffle));}
+        if(action==='repeat'){repeat=!repeat;audio.loop=repeat;button(action).setAttribute('aria-pressed',String(repeat));}
+        sync();
+      });
+      button('shuffle').setAttribute('aria-pressed','false');button('repeat').setAttribute('aria-pressed','false');
+      grid.addEventListener('click',e=>{if(e.target.closest('.track-card[data-src] .square-play'))beginSpectrum();},true);
+      document.getElementById('miniPlay')?.addEventListener('click',beginSpectrum,true);
+      seek.addEventListener('input',()=>{if(actual()>=0&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(seek.value)/1000;});
+      player.querySelector('.bm-player-share').addEventListener('click',async()=>{const track=tracks[chosen];const url=new URL(location.href);url.search='';url.hash='music';url.searchParams.set('track',track.id);try{if(navigator.share)await navigator.share({title:track.title+' — Bible & Mic',url:url.href});else{await navigator.clipboard.writeText(url.href);status.textContent='Link copied.';}}catch(e){if(e.name!=='AbortError')window.prompt('Copy this song link:',url.href);}});
+      ['play','playing','pause','ended','loadedmetadata','durationchange','emptied'].forEach(name=>audio.addEventListener(name,sync));
+      audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.duration)&&audio.duration){seek.value=Math.round(audio.currentTime/audio.duration*1000);times[0].textContent=format(audio.currentTime);times[1].textContent=format(audio.duration);}});
+      audio.addEventListener('playing',()=>{if(context&&!frame&&!reduced.matches)frame=requestAnimationFrame(animate);});
+      audio.addEventListener('pause',stopSpectrum);audio.addEventListener('ended',stopSpectrum);
+      // Existing auto-next handler delegates here to respect the player controls.
+      audio.bmNext=()=>{if(!repeat){if(shuffle||chosen<tracks.length-1)choose(nextIndex(1));}};
+      if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>choose(nextIndex(1)));navigator.mediaSession.setActionHandler('previoustrack',()=>choose(nextIndex(-1)));}catch(_){}}
+      const shared=new URL(location.href).searchParams.get('track');const sharedIndex=tracks.findIndex(t=>t.id===shared);if(sharedIndex>=0)chosen=sharedIndex;
+      sync();
     }
 
     if (miniTitle) miniTitle.setAttribute('aria-live', 'polite');
