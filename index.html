@@ -168,7 +168,14 @@
 </style>
   <style id="bm-home-signature-style">
     #home.hero{height:auto;min-height:100svh;max-height:none}
-    #home .hero-content{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;min-height:100svh;padding:clamp(330px,43svh,510px) 20px calc(82px + env(safe-area-inset-bottom));}
+    #home .hero-content{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;min-height:100svh;padding:clamp(100px,15svh,145px) 20px calc(24px + env(safe-area-inset-bottom));}
+    #home .hero-content>.faith-lockup{position:relative;top:auto;left:auto;flex:none;align-self:flex-start;margin:0 0 4px -14px!important}
+    #home .hero-content>.romans-mini-card{order:1}
+    #home .hero-content>.bible-app-card{order:2}
+    #home .hero-content>.hero-actions{order:3}
+    #home .hero-content>.bm-home-signature{order:4}
+    @media(max-width:375px){#home .hero-content>.faith-lockup{margin-left:-16px!important}}
+    @media(min-width:660px){#home .hero-content>.faith-lockup{margin-left:-10px!important}}
     #home .hero-content>p{display:none!important}
     #home .hero-content>.romans-mini-card,#home .hero-content>.bible-app-card,#home .hero-content>.hero-actions{position:relative;inset:auto!important;width:100%;max-width:520px;margin:0;flex-shrink:0}
     #home .hero-actions{gap:10px}
@@ -181,7 +188,7 @@
     #home .bm-home-signature .bm-mission-symbols .bm-mission-plus{width:22px;height:22px}
     #home .bm-home-signature p{font-size:clamp(17px,4.7vw,20px);line-height:1.5;font-weight:500;color:#f4f1e8;margin:0 auto;max-width:290px}
     #home .bm-home-glory{font-size:11px;font-weight:700;letter-spacing:.15em;word-spacing:.32em;line-height:1.5}
-    @media(min-width:660px){#home .hero-content{padding-left:42px;padding-right:42px;padding-top:max(430px,43svh)}}
+    @media(min-width:660px){#home .hero-content{padding-left:42px;padding-right:42px}}
     @media(prefers-reduced-motion:no-preference){
       #home .bm-home-signature .bm-mission-symbols svg:nth-child(2){animation:bmSignatureLeft .9s both}
       #home .bm-home-signature .bm-mission-symbols svg:nth-child(4){animation:bmSignatureRight .9s both}
