@@ -181,7 +181,7 @@
       grid.querySelectorAll('.track-card').forEach(bindTrackButton);
       const latestCard = document.createElement('article');
       latestCard.className = 'small-track track-card';
-      latestCard.innerHTML = '<div class="letter-art"><span>AOD</span><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="small-copy"><span class="release-tag">NEW RELEASE</span><h3>Ancient of Days</h3><p>Prod. by Encore</p></div><button class="square-play" type="button" aria-label="Watch Ancient of Days">▶</button>';
+      latestCard.innerHTML = '<div class="letter-art"><span>AD</span><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="small-copy"><span class="release-tag">NEW RELEASE</span><h3>Ancient of Days</h3><p>Prod. by Encore</p></div><button class="square-play" type="button" aria-label="Watch Ancient of Days">▶</button>';
       latestCard.querySelector('button').addEventListener('click', () => {
         audio?.pause();
         document.getElementById('ancient-of-days')?.scrollIntoView({behavior:'smooth',block:'start'});
