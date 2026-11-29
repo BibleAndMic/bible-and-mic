@@ -172,7 +172,7 @@
     }
 
     if (grid) {
-      grid.innerHTML = tracks.slice(1).map(track => `
+      grid.innerHTML = (feature ? tracks.slice(1) : tracks).map(track => `
         <article class="track-card small-track" data-track-id="${track.id}" data-src="${track.audio}" data-title="${track.title.replace(/"/g,'&quot;')}" data-art="${track.cover || ''}">
           ${monogramMarkup(track)}
           <div class="small-copy"><span class="release-tag">RELEASE</span><h3>${track.title}</h3><p>Prod. by ${track.producer}</p></div>
@@ -181,7 +181,7 @@
       grid.querySelectorAll('.track-card').forEach(bindTrackButton);
     }
 
-    if (count) count.textContent = `${String(tracks.length).padStart(2,'0')} TRACKS`;
+    if (count) count.textContent = `${String(tracks.length + (document.getElementById('ancient-of-days') ? 1 : 0)).padStart(2,'0')} TRACKS`;
     if (latest) {
       latest.dataset.play = featured.audio;
       latest.dataset.title = featured.title;
