@@ -168,18 +168,36 @@
 </style>
   <style id="bm-home-signature-style">
     #home.hero{height:auto;min-height:100svh;max-height:none}
-    #home .hero-content{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;min-height:100svh;padding:clamp(340px,46svh,510px) 20px calc(82px + env(safe-area-inset-bottom));}
+    #home .hero-content{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;min-height:100svh;padding:clamp(330px,43svh,510px) 20px calc(82px + env(safe-area-inset-bottom));}
     #home .hero-content>p{display:none!important}
     #home .hero-content>.romans-mini-card,#home .hero-content>.bible-app-card,#home .hero-content>.hero-actions{position:relative;inset:auto!important;width:100%;max-width:520px;margin:0;flex-shrink:0}
     #home .hero-actions{gap:10px}
-    #home .hero-content>.bm-home-signature{margin:8px 0 0;text-align:center;color:#e7d28f;width:100%;max-width:520px;flex-shrink:0}
-    #home .bm-home-signature .bm-mission-symbols{max-width:350px;gap:14px}
+    #home .primary-cta{gap:8px}
+    #home .primary-cta .bm-cta-play{width:18px;height:18px;flex:none;fill:#a17a2e}
+    #home .hero-content>.bm-home-signature{margin:12px 0 0;padding:12px 0 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2.5svh,24px);text-align:center;color:#e7d28f;width:100%;max-width:520px;flex:1 0 auto}
+    #home .bm-home-signature .bm-mission-symbols{width:100%;max-width:350px;gap:14px}
     #home .bm-home-signature .bm-mission-symbols i{max-width:none}
-    #home .bm-home-signature .bm-mission-symbols svg{width:29px;height:29px}
-    #home .bm-home-signature .bm-mission-symbols .bm-mission-plus{width:19px;height:19px}
-    #home .bm-home-signature p{font-size:clamp(14px,3.8vw,18px);line-height:1.45;font-weight:500;color:#f4f1e8;margin:12px auto 9px;max-width:390px}
-    #home .bm-home-glory{font-size:10px;font-weight:700;letter-spacing:.2em;word-spacing:.28em;line-height:1.5}
-    @media(min-width:660px){#home .hero-content{padding-left:42px;padding-right:42px;padding-top:max(430px,46svh)}}
+    #home .bm-home-signature .bm-mission-symbols svg{width:39px;height:39px}
+    #home .bm-home-signature .bm-mission-symbols .bm-mission-plus{width:22px;height:22px}
+    #home .bm-home-signature p{font-size:clamp(17px,4.7vw,20px);line-height:1.5;font-weight:500;color:#f4f1e8;margin:0 auto;max-width:290px}
+    #home .bm-home-glory{font-size:11px;font-weight:700;letter-spacing:.15em;word-spacing:.32em;line-height:1.5}
+    @media(min-width:660px){#home .hero-content{padding-left:42px;padding-right:42px;padding-top:max(430px,43svh)}}
+    @media(prefers-reduced-motion:no-preference){
+      #home .bm-home-signature .bm-mission-symbols svg:nth-child(2){animation:bmSignatureLeft .9s both}
+      #home .bm-home-signature .bm-mission-symbols svg:nth-child(4){animation:bmSignatureRight .9s both}
+      #home .bm-home-signature .bm-mission-plus{animation:bmSignaturePop .65s .75s both}
+      #home .bm-home-signature .bm-mission-symbols i{animation:bmSignatureExtend .85s .95s both}
+      #home .bm-home-signature .bm-mission-symbols i:first-child{transform-origin:right center}
+      #home .bm-home-signature .bm-mission-symbols i:last-child{transform-origin:left center}
+      #home .bm-home-signature p{animation:bmSignatureRise .85s 1.4s both}
+      #home .bm-home-glory{animation:bmSignatureFade .9s 2s both}
+    }
+    @keyframes bmSignatureLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes bmSignatureRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes bmSignaturePop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+    @keyframes bmSignatureExtend{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+    @keyframes bmSignatureRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bmSignatureFade{from{opacity:0}to{opacity:1}}
   </style>
 </head>
 <body>
@@ -205,7 +223,7 @@
           </h1>
           <p>Music with a message. Jesus at the center.</p>
           <div class="hero-actions">
-            <a class="primary-cta" href="#ancient-of-days">▶ PLAY LATEST</a>
+            <a class="primary-cta" href="#ancient-of-days"><svg class="bm-cta-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5 20 12 7 19.5Z"/></svg><span>PLAY LATEST</span></a>
             <a class="secondary-cta" href="#story">MY STORY ↘</a>
           </div>
           <div class="bm-home-signature" role="group" aria-label="Bible and Mic signature"><div class="bm-mission-symbols" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 6C9 3.5 5 3 2 4v15c3-1 7-.5 10 2 3-2.5 7-3 10-2V4c-3-1-7-.5-10 2zm0 0v15"/></svg><svg class="bm-mission-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><i></i></div><p>Just a dude from Minnesota with a Bible and a mic.</p><div class="bm-home-glory">ALL GLORY TO GOD</div></div>
