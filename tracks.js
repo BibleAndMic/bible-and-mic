@@ -1,4 +1,5 @@
 export const tracks = [
+  { id: 'ancient-of-days', title: 'Ancient of Days', producer: 'Encore', audio: 'ancient-of-days.mp3', cover: '', monogram: 'AD', releaseDate: '', behind: '', lyrics: '', verseReference: 'Psalm 96:1' },
   {
     id: 'stars-in-the-sky',
     title: 'Stars In The Sky',
