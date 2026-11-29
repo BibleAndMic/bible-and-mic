@@ -5,7 +5,7 @@ export const tracks = [
     producer: 'WsW Makk',
     audio: 'stars-in-the-sky.mp3',
     cover: 'stars-in-the-sky-cover.jpg',
-    monogram: 'SITS',
+    monogram: 'STS',
     releaseDate: '',
     behind: '',
     lyrics: '',
