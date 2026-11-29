@@ -106,7 +106,7 @@
   sheet.addEventListener('click', event => { if (event.target === sheet) hideBible(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && sheet.classList.contains('open')) hideBible(); });
 
-  import('./tracks.js?v=88').then(({ tracks }) => {
+  import('./tracks.js?v=91').then(({ tracks }) => {
     if (!Array.isArray(tracks) || !tracks.length) return;
 
     const audio = document.getElementById('globalAudio');
@@ -179,19 +179,9 @@
           <button type="button" class="square-play" aria-label="Play ${track.title}">▶</button>
         </article>`).join('');
       grid.querySelectorAll('.track-card').forEach(bindTrackButton);
-      const latestCard = document.createElement('article');
-      latestCard.className = 'small-track track-card';
-      latestCard.innerHTML = '<div class="letter-art"><span>AD</span><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="small-copy"><span class="release-tag">NEW RELEASE</span><h3>Ancient of Days</h3><p>Prod. by Encore</p></div><button class="square-play" type="button" aria-label="Watch Ancient of Days">▶</button>';
-      latestCard.querySelector('button').addEventListener('click', () => {
-        audio?.pause();
-        document.getElementById('ancient-of-days')?.scrollIntoView({behavior:'smooth',block:'start'});
-        const frame = document.querySelector('#ancient-of-days iframe');
-        if (frame && !frame.src.includes('autoplay=1')) frame.src += '&autoplay=1';
-      });
-      grid.prepend(latestCard);
     }
 
-    if (count) count.textContent = `${String(tracks.length + (document.getElementById('ancient-of-days') ? 1 : 0)).padStart(2,'0')} TRACKS`;
+    if (count) count.textContent = `${String(tracks.length).padStart(2,'0')} TRACKS`;
     if (latest) {
       latest.dataset.play = featured.audio;
       latest.dataset.title = featured.title;
@@ -316,8 +306,6 @@
       const kicker = player.previousElementSibling;
       if(kicker && kicker.textContent.trim()==='MORE MUSIC') { kicker.textContent=''; kicker.style.display='none'; }
       const collection = document.createElement('div'); collection.className='bm-player-collection'; collection.textContent='THE COLLECTION'; grid.before(collection);
-      const videoCard = grid.querySelector('.track-card:not([data-src])');
-      if(videoCard){videoCard.querySelector('.release-tag').textContent='MUSIC VIDEO';videoCard.dataset.trackId='ancient-of-days';videoCard.querySelector('button').setAttribute('aria-label','Watch Ancient of Days music video');}
       let chosen = 0, shuffle = false, repeat = false, context, analyser, spectrum, frame = 0, levels = [0,0,0,0,0];
       const bars = [...player.querySelectorAll('.bm-spectrum i')];
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
