@@ -106,7 +106,7 @@
   sheet.addEventListener('click', event => { if (event.target === sheet) hideBible(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && sheet.classList.contains('open')) hideBible(); });
 
-  import('./tracks.js').then(({ tracks }) => {
+  import('./tracks.js?v=88').then(({ tracks }) => {
     if (!Array.isArray(tracks) || !tracks.length) return;
 
     const audio = document.getElementById('globalAudio');
