@@ -172,13 +172,23 @@
     }
 
     if (grid) {
-      grid.innerHTML = (feature ? tracks.slice(1) : tracks).map(track => `
+      grid.innerHTML = tracks.map(track => `
         <article class="track-card small-track" data-track-id="${track.id}" data-src="${track.audio}" data-title="${track.title.replace(/"/g,'&quot;')}" data-art="${track.cover || ''}">
           ${monogramMarkup(track)}
           <div class="small-copy"><span class="release-tag">RELEASE</span><h3>${track.title}</h3><p>Prod. by ${track.producer}</p></div>
           <button type="button" class="square-play" aria-label="Play ${track.title}">▶</button>
         </article>`).join('');
       grid.querySelectorAll('.track-card').forEach(bindTrackButton);
+      const latestCard = document.createElement('article');
+      latestCard.className = 'small-track track-card';
+      latestCard.innerHTML = '<div class="letter-art"><span>AOD</span><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="small-copy"><span class="release-tag">NEW RELEASE</span><h3>Ancient of Days</h3><p>Prod. by Encore</p></div><button class="square-play" type="button" aria-label="Watch Ancient of Days">▶</button>';
+      latestCard.querySelector('button').addEventListener('click', () => {
+        audio?.pause();
+        document.getElementById('ancient-of-days')?.scrollIntoView({behavior:'smooth',block:'start'});
+        const frame = document.querySelector('#ancient-of-days iframe');
+        if (frame && !frame.src.includes('autoplay=1')) frame.src += '&autoplay=1';
+      });
+      grid.prepend(latestCard);
     }
 
     if (count) count.textContent = `${String(tracks.length + (document.getElementById('ancient-of-days') ? 1 : 0)).padStart(2,'0')} TRACKS`;
