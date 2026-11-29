@@ -81,5 +81,5 @@ setTimeout(() => {
     }
   });
 
-  import('./community.js').catch(() => {});
+  import('./community.js?v=88').catch(() => {});
 }, 0);
