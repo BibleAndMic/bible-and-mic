@@ -359,7 +359,7 @@
       };
       const stopSpectrum=()=>{if(frame)cancelAnimationFrame(frame);frame=0;levels.fill(0);bars.forEach(b=>b.style.transform='scaleY(.22)');};
       const nextIndex=(direction)=>shuffle&&tracks.length>1?(chosen+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length:(chosen+direction+tracks.length)%tracks.length;
-      const choose=(index)=>{chosen=index;beginSpectrum();playIndex(index);sync();};
+      const choose=(index)=>{chosen=index;beginSpectrum();if(actual()===index&&!audio.paused){audio.currentTime=0;}else playIndex(index);sync();};
       player.addEventListener('click',e=>{
         const action=e.target.closest('[data-bm-control]')?.dataset.bmControl;
         if(action==='play'){beginSpectrum();if(actual()===chosen&&!audio.paused)audio.pause();else if(actual()===chosen)audio.play().catch(()=>{status.textContent='Tap play again to listen.';});else choose(chosen);}
@@ -376,6 +376,7 @@
       ['play','playing','pause','ended','loadedmetadata','durationchange','emptied'].forEach(name=>audio.addEventListener(name,sync));
       audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.duration)&&audio.duration){seek.value=Math.round(audio.currentTime/audio.duration*1000);times[0].textContent=format(audio.currentTime);times[1].textContent=format(audio.duration);}});
       audio.addEventListener('playing',()=>{if(context&&!frame&&!reduced.matches)frame=requestAnimationFrame(animate);});
+      audio.addEventListener('error',()=>{stopSpectrum();status.textContent='This song could not load. Please try again.';});
       audio.addEventListener('pause',stopSpectrum);audio.addEventListener('ended',stopSpectrum);
       // Existing auto-next handler delegates here to respect the player controls.
       audio.bmNext=()=>{if(!repeat){if(shuffle||chosen<tracks.length-1)choose(nextIndex(1));}};
