@@ -112,7 +112,27 @@
 @media(prefers-reduced-motion:no-preference){.bm-social-dock.social-ready:not(.social-visible) a{opacity:0}.bm-social-dock.social-visible a{animation:bmSocialReveal .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--social-i)*.10s)}@keyframes bmSocialReveal{from{opacity:0;filter:blur(6px);translate:0 14px;scale:.88}to{opacity:1;filter:blur(0);translate:0 0;scale:1}}}
 @media(prefers-reduced-motion:reduce){.bm-social-dock a,.bm-social-dock a::after{transition:none}}
 @media(max-width:340px){.bm-social-dock{flex-wrap:wrap}}
-</style></head>
+</style><style id="bm-hero-cinematic">
+@media(prefers-reduced-motion:no-preference){
+  #home.bm-dawn-play .bm-dawn-mask{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 82% 12%,rgba(0,0,0,.83) 0%,rgba(0,0,0,.64) 22%,rgba(0,0,0,.38) 47%,rgba(0,0,0,.10) 75%,transparent 100%);animation:bmHeroDawn 2.1s cubic-bezier(.22,.65,.3,1) both}
+  #home.bm-dawn-play .faith-lockup{animation:bmHeroFocus 1.35s .55s cubic-bezier(.2,.7,.25,1) both}
+  #home.bm-dawn-play .romans-mini-card{animation:bmHeroRise .85s 1.15s cubic-bezier(.2,.7,.25,1) both}
+  #home.bm-dawn-play .bible-app-card{animation:bmBibleFinal 1.6s 1.35s cubic-bezier(.22,.7,.3,1) both;transform-origin:center;z-index:3}
+  #home.bm-dawn-play .bible-app-button{animation:bmBibleButton .65s 2.25s ease-in-out both}
+  #home.bm-dawn-play .hero-content>p{animation:bmHeroRise .8s 2.55s both}
+  @keyframes bmHeroDawn{from{opacity:1}to{opacity:0}}
+  @keyframes bmHeroFocus{from{opacity:0;transform:scale(.96);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 8px 20px rgba(0,0,0,.62))}}
+  @keyframes bmHeroRise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:none}}
+  @keyframes bmBibleFinal{
+    0%{opacity:0;transform:translateY(14px) scale(.99);filter:blur(4px)}
+    53%,58%{opacity:1;transform:translateY(0) scale(1);filter:none}
+    78%{opacity:1;transform:translateY(-3px) scale(1.025);filter:none;box-shadow:0 0 25px rgba(231,210,143,.25),0 10px 30px rgba(0,0,0,.38)}
+    100%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  }
+  @keyframes bmBibleButton{0%,100%{transform:scale(1)}50%{transform:scale(1.035);box-shadow:0 0 20px rgba(231,198,111,.35)}}
+}
+</style>
+</head>
 <body>
   <div class="noise" aria-hidden="true"></div>
   <div class="app-shell">
@@ -336,5 +356,11 @@
       mission.classList.add('motion-ready');
     })();
   </script>
-<script>(()=>{const dock=document.querySelector('.bm-social-dock');if(!dock||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){dock.classList.add('social-visible');observer.disconnect()}},{threshold:.25});observer.observe(dock);dock.classList.add('social-ready')})();</script></body>
+<script>(()=>{const dock=document.querySelector('.bm-social-dock');if(!dock||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){dock.classList.add('social-visible');observer.disconnect()}},{threshold:.25});observer.observe(dock);dock.classList.add('social-ready')})();</script><script id="bm-hero-cinematic-init">
+(()=>{const hero=document.getElementById('home');if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const start=()=>{if(hero.classList.contains('bm-dawn-play'))return;const mask=document.createElement('div');mask.className='bm-dawn-mask';mask.setAttribute('aria-hidden','true');hero.prepend(mask);hero.classList.add('bm-dawn-play');window.setTimeout(()=>{hero.classList.remove('bm-dawn-play');mask.remove()},3500)};
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{threshold:.15});observer.observe(hero)}else start();
+})();
+</script>
+</body>
 </html>
