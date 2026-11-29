@@ -1,6 +1,6 @@
 (() => {
   const section = document.getElementById('daily');
-  if (!section) return;
+  if (!section || section.querySelector('.bm-tiktok-strip')) return;
 
   const eyebrow = section.querySelector('.daily-head .kicker');
   const headline = section.querySelector('.daily-head h2');
