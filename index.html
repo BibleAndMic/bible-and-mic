@@ -75,21 +75,30 @@
       .bm-mission.motion-ready:not(.motion-visible) h3,
       .bm-mission.motion-ready:not(.motion-visible) .bm-mission-symbols > *,
       .bm-mission.motion-ready:not(.motion-visible) + .footer-line { opacity:0; }
-      .bm-mission.motion-visible .bm-mission-arc { animation:bmMissionFade .65s both; }
-      .bm-mission.motion-visible h3 { animation:bmMissionRise .7s .22s both; }
-      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(2) { animation:bmMissionLeft .7s .55s both; }
-      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(4) { animation:bmMissionRight .7s .55s both; }
-      .bm-mission.motion-visible .bm-mission-plus { animation:bmMissionPlus .6s .85s both; }
-      .bm-mission.motion-visible .bm-mission-symbols i { animation:bmMissionLine .65s 1s both; }
+      .bm-mission.motion-visible .bm-mission-arc { animation:bmMissionFocus .95s .15s both; }
+      .bm-mission.motion-visible h3 { animation:bmMissionDeclaration 2.7s .2s both; transform-origin:center; }
+      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(2) { animation:bmMissionLeft 1s .45s both; }
+      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(4) { animation:bmMissionRight 1s .45s both; }
+      .bm-mission.motion-visible .bm-mission-plus { animation:bmMissionPlus .8s .8s both; }
+      .bm-mission.motion-visible .bm-mission-symbols i { animation:bmMissionLine .85s 1s both; }
       .bm-mission.motion-visible .bm-mission-symbols i:first-child { transform-origin:right center; }
       .bm-mission.motion-visible .bm-mission-symbols i:last-child { transform-origin:left center; }
-      .bm-mission.motion-visible + .footer-line { animation:bmMissionFade .65s 1.3s both; }
+      .bm-mission.motion-visible + .footer-line { animation:bmMissionFade 1s 1.25s both; }
       @keyframes bmMissionFade { from { opacity:0; } to { opacity:1; } }
-      @keyframes bmMissionRise { from { opacity:0;transform:translateY(14px); } to { opacity:1;transform:translateY(0); } }
-      @keyframes bmMissionLeft { from { opacity:0;transform:translateX(-24px); } to { opacity:1;transform:translateX(0); } }
-      @keyframes bmMissionRight { from { opacity:0;transform:translateX(24px); } to { opacity:1;transform:translateX(0); } }
-      @keyframes bmMissionPlus { from { opacity:0;transform:scale(.45) rotate(-90deg); } to { opacity:1;transform:scale(1) rotate(0); } }
+      @keyframes bmMissionFocus { from { opacity:0;filter:blur(10px);transform:scale(1.06); } to { opacity:1;filter:blur(0);transform:scale(1); } }
+      @keyframes bmMissionDeclaration {
+        0% { opacity:0;filter:blur(12px);letter-spacing:.08em;transform:scale(.94); }
+        45%,65% { opacity:1;filter:blur(0);letter-spacing:-.035em;transform:scale(1); }
+        82% { opacity:1;filter:blur(0);letter-spacing:.015em;transform:scale(1.06); }
+        100% { opacity:1;filter:blur(0);letter-spacing:-.035em;transform:scale(1.035); }
+      }
+      @keyframes bmMissionLeft { from { opacity:0;filter:blur(6px);transform:translateX(-35px); } to { opacity:1;filter:blur(0);transform:translateX(0); } }
+      @keyframes bmMissionRight { from { opacity:0;filter:blur(6px);transform:translateX(35px); } to { opacity:1;filter:blur(0);transform:translateX(0); } }
+      @keyframes bmMissionPlus { from { opacity:0;transform:scale(.3) rotate(-100deg); } to { opacity:1;transform:scale(1) rotate(0); } }
       @keyframes bmMissionLine { from { opacity:0;transform:scaleX(0); } to { opacity:1;transform:scaleX(1); } }
+      @media (max-width:360px) {
+        .bm-mission.motion-visible h3 { font-size:clamp(25px,8vw,30px); }
+      }
     }
   </style>
 </head>
