@@ -68,6 +68,30 @@
     .bm-mission-symbols .bm-mission-plus{width:21px;height:21px}
     .bm-mission-symbols i{height:1px;background:currentColor;flex:1;max-width:64px}
   </style>
+
+  <style id="bm-mission-motion">
+    @media (prefers-reduced-motion: no-preference) {
+      .bm-mission.motion-ready:not(.motion-visible) .bm-mission-arc,
+      .bm-mission.motion-ready:not(.motion-visible) h3,
+      .bm-mission.motion-ready:not(.motion-visible) .bm-mission-symbols > *,
+      .bm-mission.motion-ready:not(.motion-visible) + .footer-line { opacity:0; }
+      .bm-mission.motion-visible .bm-mission-arc { animation:bmMissionFade .65s both; }
+      .bm-mission.motion-visible h3 { animation:bmMissionRise .7s .22s both; }
+      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(2) { animation:bmMissionLeft .7s .55s both; }
+      .bm-mission.motion-visible .bm-mission-symbols svg:nth-child(4) { animation:bmMissionRight .7s .55s both; }
+      .bm-mission.motion-visible .bm-mission-plus { animation:bmMissionPlus .6s .85s both; }
+      .bm-mission.motion-visible .bm-mission-symbols i { animation:bmMissionLine .65s 1s both; }
+      .bm-mission.motion-visible .bm-mission-symbols i:first-child { transform-origin:right center; }
+      .bm-mission.motion-visible .bm-mission-symbols i:last-child { transform-origin:left center; }
+      .bm-mission.motion-visible + .footer-line { animation:bmMissionFade .65s 1.3s both; }
+      @keyframes bmMissionFade { from { opacity:0; } to { opacity:1; } }
+      @keyframes bmMissionRise { from { opacity:0;transform:translateY(14px); } to { opacity:1;transform:translateY(0); } }
+      @keyframes bmMissionLeft { from { opacity:0;transform:translateX(-24px); } to { opacity:1;transform:translateX(0); } }
+      @keyframes bmMissionRight { from { opacity:0;transform:translateX(24px); } to { opacity:1;transform:translateX(0); } }
+      @keyframes bmMissionPlus { from { opacity:0;transform:scale(.45) rotate(-90deg); } to { opacity:1;transform:scale(1) rotate(0); } }
+      @keyframes bmMissionLine { from { opacity:0;transform:scaleX(0); } to { opacity:1;transform:scaleX(1); } }
+    }
+  </style>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -282,6 +306,21 @@
       });
 
       if(isStandalone) hideInstall();
+    })();
+  </script>
+
+  <script id="bm-mission-motion-init">
+    (() => {
+      const mission = document.querySelector('.bm-mission');
+      if (!mission || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.3)) {
+          mission.classList.add('motion-visible');
+          observer.disconnect();
+        }
+      }, { threshold: 0.3 });
+      observer.observe(mission);
+      mission.classList.add('motion-ready');
     })();
   </script>
 </body>
